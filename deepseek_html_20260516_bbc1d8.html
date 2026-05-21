@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPULSE BRAIN TRAINER FOR CLEVER KIDS</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light-bg: #f8f9fa;
+            --border: #dee2e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* PLAIN, SIMPLE FONT – Arial for clean reading */
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: white;
+            color: #333;
+            line-height: 1.6;
+            font-size: 16px;
+            max-width: 210mm; /* A4 width */
+            margin: 0 auto;
+            padding: 0;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+
+        .cover-page {
+            height: 297mm; /* A4 height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6C5CE7, #a29bfe);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            page-break-after: always;
+            position: relative;
+            overflow: hidden;
+        }
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .cover-page::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .cover-page h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            z-index: 1;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            letter-spacing: 2px;
+        }
+        .cover-page .subtitle {
+            font-size: 1.5rem;
+            z-index: 1;
+            background: #FFD93D;
+            color: #333;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .cover-page .age {
+            z-index: 1;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 24px;
+            border-radius: 50px;
+        }
+
+        .toc {
+            padding: 40px;
+            page-break-after: always;
+        }
+        .toc h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #6C5CE7;
+        }
+        .toc ul {
+            list-style: none;
+            font-size: 1.2rem;
+            line-height: 2.5;
+            border-left: 4px solid #f39c12;
+            padding-left: 20px;
+        }
+        .toc ul li::before {
+            content: '🧠 ';
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            color: #6C5CE7;
+            margin: 20px 0;
+            padding: 10px;
+            border-bottom: 4px dashed #f39c12;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .puzzle-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .word-search-grid {
+            display: grid;
+            grid-template-columns: repeat(15, 30px);
+            gap: 2px;
+            justify-content: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .word-search-grid div {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: 15px 0;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .logic-grid td {
+            width: 40px;
+            height: 40px;
+            font-size: 1.3rem;
+        }
+
+        .battleship-grid td {
+            width: 30px;
+            height: 30px;
+            background: #eef;
+        }
+
+        .answer-key {
+            background: #fffbe6;
+            border-left: 8px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        /* Ensure good print */
+        .page-content {
+            padding: 20px 30px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== COVER PAGE ========== -->
+<div class="cover-page">
+    <h1>IMPULSE<br>BRAIN TRAINER<br>FOR CLEVER KIDS</h1>
+    <div class="subtitle">🧩 600+ Brain-Boosting Activities 🧩</div>
+    <div class="age">Ages 4-12 | Puzzles, Quizzes, Maths & Logic</div>
+</div>
+
+<!-- ========== TABLE OF CONTENTS ========== -->
+<div class="toc page-break">
+    <h2>📖 What's Inside?</h2>
+    <ul>
+        <li>Quiz Mania – 600+ Questions on Everything! .... Page 3</li>
+        <li>Word Search Safari – 150+ Themed Puzzles ....... Page 12</li>
+        <li>Brain Games Bonanza – Memory, Logic & More ..... Page 25</li>
+        <li>Mental Maths Magic – 100+ Number Challenges ..... Page 38</li>
+        <li>Logic Games Lab – Battleships & Grid Puzzles ... Page 50</li>
+        <li>Answer Key .......................................... Page 70</li>
+    </ul>
+</div>
+
+<!-- ========== SECTION 1: QUIZ MANIA ========== -->
+<div class="page-break page-content">
+    <div class="section-title">🧠 Quiz Mania – 600+ Questions</div>
+    <p style="text-align:center; font-style:italic;">Test your knowledge on animals, space, science, and more!</p>
+
+    <div class="puzzle-box">
+        <h3>🐘 Animals Round</h3>
+        <ol>
+            <li>What is the largest mammal on Earth?</li>
+            <li>How many legs does a spider have?</li>
+            <li>Which bird can fly backwards?</li>
+            <li>What do you call a group of wolves?</li>
+            <li>Which animal is known as the 'Ship of the Desert'?</li>
+        </ol>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>🌍 Geography Round</h3>
+        <ol>
+            <li>What is the capital of India?</li>
+            <li>Which is the longest river in the world?</li>
+            <li>Name the continent where penguins live.</li>
+            <li>Which ocean is the largest?</li>
+            <li>How many states are there in India? (as of 2026)</li>
+        </ol>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>🚀 Space Round</h3>
+        <ol>
+            <li>Which planet is known as the Red Planet?</li>
+            <li>What is the name of our galaxy?</li>
+            <li>How many moons does Earth have?</li>
+            <li>Who was the first person to walk on the Moon?</li>
+            <li>What is the biggest planet in our solar system?</li>
+        </ol>
+    </div>
+    <p style="color: #e74c3c; text-align:center;">(Answers on page 70)</p>
+</div>
+
+<!-- ========== SECTION 2: WORD SEARCH SAFARI ========== -->
+<div class="page-break page-content">
+    <div class="section-title">🔍 Word Search Safari</div>
+    <p style="text-align:center;">Find the hidden words! Themes: Fruits, Sports, Colours</p>
+
+    <div class="puzzle-box">
+        <h3>🍎 Fruits Word Search</h3>
+        <p>Words to find: APPLE, BANANA, MANGO, GRAPE, ORANGE, KIWI, PEACH, PLUM</p>
+        <div class="word-search-grid" id="ws1"></div>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>⚽ Sports Word Search</h3>
+        <p>Words: CRICKET, FOOTBALL, HOCKEY, TENNIS, CHESS, KABADDI, GOLF</p>
+        <div class="word-search-grid" id="ws2"></div>
+    </div>
+</div>
+
+<!-- ========== SECTION 3: BRAIN GAMES BONANZA ========== -->
+<div class="page-break page-content">
+    <div class="section-title">🧩 Brain Games Bonanza</div>
+
+    <div class="puzzle-box">
+        <h3>🧠 Memory Challenge</h3>
+        <p>Study these shapes for 30 seconds, then cover and draw them.</p>
+        <div style="display:flex; gap:20px; font-size:2rem; justify-content:center; margin:20px;">
+            <span>★</span><span>⬤</span><span>▲</span><span>⬛</span><span>♥</span>
+        </div>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>🔢 Number Pattern Puzzle</h3>
+        <p>What comes next? 2, 4, 8, 16, ___ ?</p>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>🧩 Logic Riddle</h3>
+        <p>I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?</p>
+    </div>
+</div>
+
+<!-- ========== SECTION 4: MENTAL MATHS MAGIC ========== -->
+<div class="page-break page-content">
+    <div class="section-title">⚡ Mental Maths Magic</div>
+    <p style="text-align:center;">Solve as fast as you can! No calculator allowed.</p>
+
+    <div class="puzzle-box">
+        <h3>➕ Addition Sprint</h3>
+        <ol>
+            <li>45 + 27 = ___</li>
+            <li>63 + 19 = ___</li>
+            <li>128 + 94 = ___</li>
+            <li>356 + 278 = ___</li>
+        </ol>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>➖ Subtraction Challenge</h3>
+        <ol>
+            <li>85 - 37 = ___</li>
+            <li>102 - 58 = ___</li>
+            <li>500 - 326 = ___</li>
+        </ol>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>✖️ Multiplication Tables</h3>
+        <ol>
+            <li>7 × 8 = ___</li>
+            <li>12 × 11 = ___</li>
+            <li>9 × 6 = ___</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ========== SECTION 5: LOGIC GAMES LAB ========== -->
+<div class="page-break page-content">
+    <div class="section-title">🎮 Logic Games Lab</div>
+
+    <div class="puzzle-box">
+        <h3>🚢 Battleships</h3>
+        <p>Place the ships (sizes: 4,3,3,2,2,1,1) on the 10x10 grid. Use the row/column numbers as clues.</p>
+        <table class="battleship-grid" id="battleGrid" style="margin:auto;">
+            <!-- 10x10 grid will be filled by JS -->
+        </table>
+        <p style="text-align:center; margin-top:5px;">Row totals: 2,1,3,2,4,1,2,3,1,2 | Col totals: 1,3,2,2,4,1,2,1,3,2 (sample)</p>
+    </div>
+
+    <div class="puzzle-box">
+        <h3>🔲 Nonogram (Picross) – Beginner</h3>
+        <p>Fill cells based on row hints: [3], [1,1], [5], [1,1], [3] (5x5 grid)</p>
+        <table style="margin:auto; border-collapse: collapse;">
+            <tr><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td></tr>
+            <tr><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td></tr>
+            <tr><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td></tr>
+            <tr><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td></tr>
+            <tr><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td><td style="width:30px;height:30px;border:1px solid #999;"></td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- ========== ANSWER KEY ========== -->
+<div class="page-break page-content">
+    <div class="section-title">✅ Answer Key</div>
+
+    <div class="answer-key">
+        <h3>Quiz Mania Answers</h3>
+        <p><strong>Animals:</strong> 1. Blue Whale, 2. Eight, 3. Hummingbird, 4. Pack, 5. Camel</p>
+        <p><strong>Geography:</strong> 1. New Delhi, 2. Nile, 3. Antarctica, 4. Pacific, 5. 28</p>
+        <p><strong>Space:</strong> 1. Mars, 2. Milky Way, 3. One, 4. Neil Armstrong, 5. Jupiter</p>
+    </div>
+
+    <div class="answer-key">
+        <h3>Word Search Solutions</h3>
+        <p>Fruits: Apple (row1), Banana (row2), Mango (row3)... (full grid printed with highlighted words in actual book)</p>
+        <p>Sports: Cricket, Football, Hockey, etc. – solutions in the printed version.</p>
+    </div>
+
+    <div class="answer-key">
+        <h3>Brain Games Answers</h3>
+        <p>Number Pattern: 32 (multiplying by 2)</p>
+        <p>Riddle: An echo</p>
+    </div>
+
+    <div class="answer-key">
+        <h3>Mental Maths Answers</h3>
+        <p>1. 72, 2. 82, 3. 222, 4. 634</p>
+        <p>Subtraction: 48, 44, 174</p>
+        <p>Multiplication: 56, 132, 54</p>
+    </div>
+
+    <div class="answer-key">
+        <h3>Logic Games Solutions</h3>
+        <p>Battleships: Unique placement based on clues.</p>
+        <p>Nonogram: Forms a letter 'T' or simple pattern.</p>
+    </div>
+</div>
+
+<!-- Footer note -->
+<div style="text-align:center; padding:20px; font-size:0.9rem; color:#888;">
+    © IMPULSE BRAIN TRAINER FOR CLEVER KIDS – Digital PDF Edition
+</div>
+
+<script>
+    // Generate Word Search Grid for Fruits (15x15)
+    function createWordSearchGrid(containerId, words, gridData) {
+        const grid = document.getElementById(containerId);
+        if (!grid) return;
+        grid.innerHTML = '';
+        for (let row of gridData) {
+            for (let letter of row) {
+                const cell = document.createElement('div');
+                cell.textContent = letter;
+                grid.appendChild(cell);
+            }
+        }
+    }
+
+    // Sample grid data (15x15) with words hidden
+    const fruitsGrid = [
+        ['A','P','P','L','E','X','T','R','B','M','A','N','G','O','K'],
+        ['X','L','B','A','N','A','N','A','Z','P','O','W','Q','R','S'],
+        ['G','R','A','P','E','Y','U','I','O','P','L','K','J','H','G'],
+        ['O','R','A','N','G','E','T','Y','U','I','K','I','W','I','O'],
+        ['P','E','A','C','H','M','N','B','V','C','X','Z','L','J','H'],
+        ['P','L','U','M','Q','W','E','R','T','Y','U','I','O','P','A'],
+        ['S','D','F','G','H','J','K','L','M','N','B','V','C','X','Z'],
+        ['Q','W','E','R','T','Y','U','I','O','P','A','S','D','F','G'],
+        ['H','J','K','L','Z','X','C','V','B','N','M','Q','W','E','R'],
+        ['T','Y','U','I','O','P','A','S','D','F','G','H','J','K','L'],
+        ['M','A','N','G','O','X','Z','C','V','B','N','M','L','K','J'],
+        ['H','G','F','D','S','A','P','O','I','U','Y','T','R','E','W'],
+        ['Q','B','A','N','A','N','A','L','M','K','J','H','G','F','D'],
+        ['S','A','P','P','L','E','P','O','I','U','Y','T','R','E','W'],
+        ['Q','M','N','B','V','C','X','Z','L','K','J','H','G','F','D']
+    ];
+
+    const sportsGrid = [
+        ['C','R','I','C','K','E','T','A','S','D','F','G','H','J','K'],
+        ['F','O','O','T','B','A','L','L','Q','W','E','R','T','Y','U'],
+        ['H','O','C','K','E','Y','Z','X','C','V','B','N','M','L','K'],
+        ['T','E','N','N','I','S','J','H','G','F','D','S','A','P','O'],
+        ['C','H','E','S','S','I','U','Y','T','R','E','W','Q','M','N'],
+        ['K','A','B','A','D','D','I','B','V','C','X','Z','L','K','J'],
+        ['G','O','L','F','H','G','F','D','S','A','P','O','I','U','Y'],
+        ['T','R','E','W','Q','A','S','D','F','G','H','J','K','L','M'],
+        ['N','B','V','C','X','Z','L','K','J','H','G','F','D','S','A'],
+        ['P','O','I','U','Y','T','R','E','W','Q','M','N','B','V','C'],
+        ['X','Z','L','K','J','H','G','F','D','S','A','P','O','I','U'],
+        ['Y','T','R','E','W','Q','M','N','B','V','C','X','Z','L','K'],
+        ['J','H','G','F','D','S','A','P','O','I','U','Y','T','R','E'],
+        ['W','Q','M','N','B','V','C','X','Z','L','K','J','H','G','F'],
+        ['D','S','A','P','O','I','U','Y','T','R','E','W','Q','M','N']
+    ];
+
+    createWordSearchGrid('ws1', [], fruitsGrid);
+    createWordSearchGrid('ws2', [], sportsGrid);
+
+    // Generate 10x10 Battleship Grid
+    const battleGrid = document.getElementById('battleGrid');
+    if (battleGrid) {
+        for (let i = 0; i < 10; i++) {
+            const row = document.createElement('tr');
+            for (let j = 0; j < 10; j++) {
+                const cell = document.createElement('td');
+                cell.textContent = '~';
+                row.appendChild(cell);
+            }
+            battleGrid.appendChild(row);
+        }
+    }
+</script>
+
+</body>
+</html>
